@@ -1,0 +1,9 @@
+{
+  "name": "JetRushX V9",
+  "short_name": "JetRushX",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111722",
+  "theme_color": "#111722",
+  "description": "JetRushX original arcade flight game by RXstarGaming"
+}
