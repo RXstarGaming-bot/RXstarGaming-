@@ -1,49 +1,57 @@
 # SixM-ModMenu
 
-An original, offline single-player GTA VI story-mode menu project by RXstarGaming.
+An original RXstarGaming menu mod for compatible ViceHook Lua runtimes.
 
-> **Compatibility notice:** This project targets the documented ViceHook Lua 5.4 mod interface. It does not claim compatibility with every unofficial PC port, game build, launcher, or console. Check the framework's compatibility notes before use.
+**Current scope:** offline story-mode utility and customization menu. The first implementation includes a menu with subpages, an F10 hotkey, vehicle repair/cleaning, a configurable speed HUD and saved settings.
 
-## Features
+## Compatibility
 
-- Branded in-game menu with player controls.
-- God Mode toggle, health restore, and wanted-level reset (offline story mode only).
-- Feature roadmap for vehicle tools, time/weather, teleport presets, animation/emotes, cosmetic unlocks and save profiles.
-- Future money and unlock features are deliberately gated until a documented, build-compatible API is verified. No fake buttons or guessed memory offsets.
-- Controller support and the exact menu API depend on the installed framework version.
+This project uses documented ViceHook Lua APIs. It is not guaranteed to work on every unofficial PC port, framework version or game build. Check the framework's current compatibility notes before use.
 
-## Requirements
+- [ViceHook project and compatibility notes](https://github.com/0x000NULL/vicehook)
+- [ViceHook Lua API](https://github.com/0x000NULL/vicehook/blob/main/docs/lua-api.md)
+- [First Lua mod guide](https://github.com/0x000NULL/vicehook/blob/main/docs/wiki/first-lua-mod.md)
+- [Menu API guide](https://github.com/0x000NULL/vicehook/blob/main/docs/wiki/lua-menu.md)
 
-- A legally obtained game installation and an offline story-mode environment.
-- A compatible ViceHook release and its Lua 5.4 mod support.
-- The framework's own installation and security instructions.
+## Install structure
 
-ViceHook is an independent third-party framework. SixM-ModMenu is not affiliated with Rockstar Games, Take-Two, Epic Games, Microsoft or Sony.
-
-## Install
-
-Copy the `SixM-ModMenu` folder into the framework's Lua scripts directory, preserving this structure:
+Copy the folder into the framework's Lua scripts directory:
 
 ```
 scripts/
   SixM-ModMenu/
     main.lua
+    manifest.ini
     config.ini
 ```
 
-Use the framework's own documented mod reload/install method. Do not run unknown repackaged installers.
+Then use the framework's documented **Reload Lua mods** action. The menu can be opened with F10 after it loads.
+
+## Current functions
+
+- Vehicle repair and cleaning.
+- Speed display in km/h or mph.
+- Show/hide the speed HUD and RXstarGaming label.
+- Menu pages for vehicle tools, style/emotes, world tools and project information.
+- Settings stored by ViceHook.
+
+These functions are implemented against the published API but still need in-game verification on the exact runtime and game build.
+
+## Planned
+
+Original emotes, cosmetic presets, saved vehicle profiles, and compatible time/weather options. Each will be added only after its API and compatibility are verified.
 
 ## Branding
 
-The in-menu header is **SixM-ModMenu**. The logo image supplied by the project owner and the official RXstarGaming subscribe URL are pending addition to the repository. Set the channel URL in `config.ini` once confirmed.
+The in-menu title is SixM-ModMenu. The logo file and YouTube Subscribe URL are still pending. The repository currently contains a placeholder path in `config.ini`; no channel URL has been invented.
 
 ## Safety and scope
 
-- Offline single-player only.
-- No online-session manipulation, anti-cheat bypass, account tampering, DRM circumvention, console jailbreak, or memory-offset patching.
-- Never install code from unreviewed mod bundles.
-- Third-party game assets and trademarks remain owned by their respective holders.
+- Offline story mode only.
+- No online-session manipulation, weapon-related functions, anti-cheat bypass, DRM circumvention, console jailbreak or memory patching.
+- Do not install unreviewed binaries or repackaged installers.
+- SixM-ModMenu is independent and is not affiliated with Rockstar Games, Take-Two, Microsoft or Sony.
 
 ## License
 
-Original project code is intended to be MIT-licensed. This does not grant rights to GTA VI assets, third-party framework code, trademarks, or user-submitted material.
+Original SixM-ModMenu code is intended to be MIT-licensed. This does not grant rights to GTA VI assets, third-party framework code, trademarks or user-submitted material.
