@@ -1,37 +1,41 @@
-# SixM-ModMenu feature status
+# SixM-ModMenu feature status — 0.3.0
 
 Status meanings:
-- **Implemented, unverified in-game:** code uses documented ViceHook API but has not been tested on the owner's exact game/runtime setup.
+- **Implemented, unverified in-game:** source uses documented APIs; no live game test has been recorded.
 - **Planned:** design only; not advertised as working.
-- **Needs compatibility check:** implementation waits for a verified API and build.
+- **Pending:** requires an owner-provided asset or detail.
 
 | Feature | Status | Notes |
 |---|---|---|
-| Main menu and subpages | Implemented, unverified in-game | Uses documented `vh.page`, `page:link`, `page:action` |
-| F10 menu hotkey | Implemented, unverified in-game | Uses documented `vh.hotkey` |
-| Vehicle repair | Implemented, unverified in-game | Uses documented vehicle natives from ViceHook's first-mod guide |
-| Vehicle cleaning | Implemented, unverified in-game | Uses documented dirt-level native |
-| Vehicle speed HUD | Implemented, unverified in-game | Uses documented `vh.on_frame`, `vh.draw` and speed native |
-| Speed units | Implemented, unverified in-game | km/h and mph setting |
-| Persistent settings | Implemented, unverified in-game | Uses documented `vh.settings` |
-| Original emotes and cosmetic presets | Planned | Original or properly licensed assets only |
-| Time and weather options | Needs compatibility check | No guessed native names |
-| Saved vehicle presets | Planned | Requires tested storage and vehicle APIs |
-| Logo artwork in menu | Pending asset integration | Owner's approved logo file is not in this folder yet |
-| YouTube subscribe link | Pending | Exact channel URL must be supplied |
+| Main menu and subpages | Implemented, unverified in-game | Documented page, link and action APIs |
+| F10 quick-open | Implemented, unverified in-game | Documented hotkey and page-open APIs |
+| Vehicle repair | Implemented, unverified in-game | Documented vehicle native |
+| Vehicle cleaning | Implemented, unverified in-game | Documented dirt-level native |
+| Speed HUD | Implemented, unverified in-game | km/h and mph |
+| Persistent HUD settings | Implemented, unverified in-game | Documented settings API |
+| Six body-paint presets | Implemented, unverified in-game | Documented nearest-colour API, available since ViceHook 0.27.0 |
+| Runtime/API diagnostics | Implemented, unverified in-game | Reports ViceHook version, API level and platform when available |
+| Original emotes/cosmetic presets | Planned | Must use documented animation APIs and licensed/original assets |
+| Time/weather options | Planned | Add only after each API and native is verified |
+| Saved vehicle profiles | Planned | Requires tested vehicle-parts and storage implementation |
+| Logo artwork | Pending | Owner-approved logo asset required |
+| YouTube subscribe link | Pending | Exact channel URL required |
 
 ## Out of scope
 
 - Online-session manipulation or multiplayer cheats.
-- Weapon-related functions.
+- Weapon-related features.
 - Anti-cheat bypass, DRM circumvention, console jailbreaks or memory patching.
 - Unverified save editing or currency modification.
 
 ## Test checklist
 
-1. Confirm the exact ViceHook version and supported game build.
-2. Back up saves and test only in offline story mode.
-3. Confirm the mod appears under ViceMenu > Lua mods.
-4. Test F10, vehicle repair, vehicle cleaning and speed HUD.
-5. Test settings persistence after restarting the game.
-6. Check `ViceHook.log` for errors and record the exact runtime version.
+1. Record the exact ViceHook version and compatibility-layer version.
+2. Confirm the game build is listed as supported by ViceHook.
+3. Back up saves and test only in offline story mode.
+4. Confirm SixM-ModMenu appears under ViceMenu > Lua mods.
+5. Test F10, repair, cleaning, each paint preset and the speed HUD.
+6. Test settings persistence after restarting the game.
+7. Test runtime/API diagnostics.
+8. Check ViceHook.log for errors.
+9. Record results before changing any status to verified.
