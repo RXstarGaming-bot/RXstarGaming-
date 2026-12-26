@@ -45,7 +45,7 @@ Use the framework's Reload Lua mods option after adding the folder. Open SixM-Mo
 
 The source has been reviewed against the published ViceHook Lua API, including the documented vh.api, vh.has, vh.version, vh.platform, settings, menu, drawing and vehicle-paint interfaces. The native names used by the vehicle tools are present in ViceHook's published native list.
 
-This is a source-level review only. The mod has not been run through ViceHook's offline test harness or in the actual game by this project maintainer. Treat every in-game feature as unverified until tested and recorded with the exact ViceHook version, compatibility layer and game build.
+An offline test suite is included at [tests/test_main.lua](tests/test_main.lua). To run it, create a project with ViceHook's Lua template, copy this mod's main.lua and manifest.ini into the template's mod/ folder, copy tests/test_main.lua into the template's tests/ folder, and run the documented vh test command. The suite has been added but has **not yet been executed** in this environment. It cannot replace live-game testing. Treat every in-game feature as unverified until tests are run and results are recorded with the exact ViceHook version, compatibility layer and game build.
 
 See [FEATURES.md](FEATURES.md) and [TESTING.md](TESTING.md).
 
