@@ -6,7 +6,7 @@ The source has been reviewed against the official ViceHook Lua documentation and
 
 ## Recommended first test: ViceHook offline harness
 
-The official ViceHook tool supports testing Lua mods without starting the game. The project's current source folder must first be copied into a ViceHook Lua-template project, or a matching test project must be added. Run the framework's vh test command there and record its output. The harness checks API usage and native calls, but it cannot prove that vehicle repair, paint or HUD effects work in the actual game.
+The official ViceHook tool supports testing Lua mods without starting the game. A test suite is included at [tests/test_main.lua](tests/test_main.lua). Create a project with ViceHook's Lua template, copy this mod's main.lua and manifest.ini into the template's mod/ folder, copy tests/test_main.lua into the template's tests/ folder, then run vh test <project-folder> and record its output. The suite has been committed but has not yet been executed in this environment. The harness checks API usage and native calls, but it cannot prove that vehicle repair, paint or HUD effects work in the actual game.
 
 Official guide: https://github.com/0x000NULL/vicehook/blob/main/docs/wiki/test-a-mod.md
 
