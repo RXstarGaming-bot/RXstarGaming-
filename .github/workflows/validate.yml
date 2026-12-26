@@ -1,0 +1,26 @@
+name: Basic validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check root game JavaScript
+        run: node --check src/game.js
+      - name: Check V6 game JavaScript
+        run: node --check v6/game.js
+      - name: Check required project documents
+        run: |
+          test -s README.md
+          test -s LICENSE
+          test -s SECURITY.md
+          test -s THIRD_PARTY_NOTICES.md
