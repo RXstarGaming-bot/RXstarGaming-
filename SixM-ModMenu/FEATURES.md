@@ -1,4 +1,4 @@
-# SixM-ModMenu feature status — 0.3.0
+# SixM-ModMenu feature status — 0.3.1
 
 Status meanings:
 - **Implemented, unverified in-game:** source uses documented APIs; no live game test has been recorded.
@@ -8,9 +8,9 @@ Status meanings:
 | Feature | Status | Notes |
 |---|---|---|
 | Main menu and subpages | Implemented, unverified in-game | Documented page, link and action APIs |
-| F10 quick-open | Implemented, unverified in-game | Documented hotkey and page-open APIs |
-| Vehicle repair | Implemented, unverified in-game | Documented vehicle native |
-| Vehicle cleaning | Implemented, unverified in-game | Documented dirt-level native |
+| Page Up quick-open | Implemented, unverified in-game | Uses ViceHook's documented hotkey API |
+| Vehicle repair | Implemented, unverified in-game | Native name exists in ViceHook's published native list |
+| Vehicle cleaning | Implemented, unverified in-game | Native name exists in ViceHook's published native list |
 | Speed HUD | Implemented, unverified in-game | km/h and mph |
 | Persistent HUD settings | Implemented, unverified in-game | Documented settings API |
 | Six body-paint presets | Implemented, unverified in-game | Documented nearest-colour API, available since ViceHook 0.27.0 |
@@ -34,7 +34,7 @@ Status meanings:
 2. Confirm the game build is listed as supported by ViceHook.
 3. Back up saves and test only in offline story mode.
 4. Confirm SixM-ModMenu appears under ViceMenu > Lua mods.
-5. Test F10, repair, cleaning, each paint preset and the speed HUD.
+5. Test Page Up, repair, cleaning, each paint preset and the speed HUD.
 6. Test settings persistence after restarting the game.
 7. Test runtime/API diagnostics.
 8. Check ViceHook.log for errors.
