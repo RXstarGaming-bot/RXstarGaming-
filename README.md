@@ -4,8 +4,8 @@
 
 - **Live project website:** https://rxstargaming.blogspot.com/
 - **Repository:** https://github.com/smileyplaymemes-bot/RXstarGaming-
-- **Current documented build:** root version (the `index.html` entry point)
-- **Older experiments:** `v2/` through `v6/` (kept for development history; they are not all the same build).
+- **Repository snapshot:** root build plus `v2/` through `v6/`.
+- **V7 Beta:** not present in the repository snapshot I inspected; it still needs to be added when that build is ready.
 
 ## Game features
 
