@@ -1,19 +1,19 @@
 # JetRushX — RXstarGaming
 
-A free, mobile-first HTML5 plane-journey arcade game.
+A free, mobile-first HTML5 3D plane-journey arcade game.
 
 ## Current version
-- Follow-plane camera feel: the aircraft stays in view while scenery scrolls by.
+- Procedural 3D aircraft built from shaded 3D meshes, with a follow/chase camera and animated banking.
 - Five destination phases with different sky and terrain palettes.
 - Six unlockable aircraft with different speed, shield and handling stats.
 - Four upgrade paths: turbo engine, meteor shield, flight control and reinforced hull.
-- Meteors / space rocks, collision feedback and a simple burst effect.
+- Meteors / space rocks, collision feedback and animated particle bursts.
 - Earn fictional points by completing flights; use those points in the hangar.
 - Local progress saving with browser localStorage.
 - Touch steering and keyboard steering.
 
 ## Run
-Open `index.html` in a modern browser. Phaser 3.80.1 loads from jsDelivr, so an internet connection is required for the engine.
+Open `index.html` in a modern browser. Three.js loads from jsDelivr, so an internet connection is required for the engine.
 
 ## Controls
 - Start flight and use Land & Save Points when you want to bank the current flight score.
