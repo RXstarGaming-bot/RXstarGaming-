@@ -2,14 +2,20 @@
 
 ## Current verification state
 
-No live in-game test has been performed by the project maintainer. A source-level API review is not proof of runtime compatibility.
+The source has been reviewed against the official ViceHook Lua documentation and native-name list. The mod has not yet been run through ViceHook's offline test harness or in a live game session. A source-level review is not proof of runtime compatibility.
+
+## Recommended first test: ViceHook offline harness
+
+The official ViceHook tool supports testing Lua mods without starting the game. The project's current source folder must first be copied into a ViceHook Lua-template project, or a matching test project must be added. Run the framework's vh test command there and record its output. The harness checks API usage and native calls, but it cannot prove that vehicle repair, paint or HUD effects work in the actual game.
+
+Official guide: https://github.com/0x000NULL/vicehook/blob/main/docs/wiki/test-a-mod.md
 
 ## Test matrix
 
 | Item | Expected result | Status |
 |---|---|---|
 | Mod discovery | SixM-ModMenu appears in Lua Mods | Not tested |
-| Menu open | F10 opens the mod's first page | Not tested |
+| Menu open | Page Up opens the mod's first page while the menu is closed | Not tested |
 | Vehicle repair | Current vehicle is repaired | Not tested |
 | Vehicle cleaning | Current vehicle dirt is cleared | Not tested |
 | Paint presets | Closest body paint is applied | Not tested |
