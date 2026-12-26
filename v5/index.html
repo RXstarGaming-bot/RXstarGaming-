@@ -17,15 +17,31 @@
     <div class="stars"></div><div class="nebula"></div>
     <div class="horizon"></div>
     <div class="jet-wrap" id="jetWrap">
-      <svg class="jet" viewBox="0 0 300 130" role="img" aria-label="Jet aircraft">
-        <defs><linearGradient id="body" x1="0" x2="1"><stop stop-color="#f8faff"/><stop offset=".48" stop-color="#a9c3e8"/><stop offset="1" stop-color="#f5c83c"/></linearGradient><linearGradient id="flame"><stop stop-color="#20f6ff" stop-opacity="0"/><stop offset="1" stop-color="#27eaff"/></linearGradient></defs>
-        <path d="M10 75 Q70 67 127 55 L263 14 Q280 10 291 15 L220 59 Q190 76 148 80 L48 88Z" fill="url(#body)" stroke="#fff" stroke-width="2"/>
-        <path d="M119 58 L166 5 L207 10 L178 62Z" fill="#e5b92e" stroke="#fff1a6" stroke-width="2"/>
-        <path d="M120 77 L170 119 L203 111 L174 73Z" fill="#bd8c16"/>
-        <path d="M15 76 L0 70 L0 88 L30 86Z" fill="#a8d5f4"/>
-        <path d="M10 77 L-68 98 L5 84Z" fill="url(#flame)" class="flame"/>
-        <path d="M180 49 Q220 33 268 20" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
-        <circle cx="151" cy="69" r="5" fill="#21e8ff"/>
+      <svg class="jet" viewBox="0 0 420 190" role="img" aria-label="RXstarGaming futuristic jet aircraft">
+        <defs>
+          <linearGradient id="fuselage" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#ffffff"/><stop offset=".28" stop-color="#b9c9df"/><stop offset=".55" stop-color="#526b91"/><stop offset=".78" stop-color="#d9e4f2"/><stop offset="1" stop-color="#657d9f"/></linearGradient>
+          <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6d85a"/><stop offset=".42" stop-color="#b98b20"/><stop offset="1" stop-color="#4d5368"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9fbff"/><stop offset=".35" stop-color="#327a9e"/><stop offset="1" stop-color="#101b36"/></linearGradient>
+          <linearGradient id="afterburner" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#fff7ba"/><stop offset=".22" stop-color="#7dfaff"/><stop offset=".62" stop-color="#16b8ff" stop-opacity=".7"/><stop offset="1" stop-color="#16b8ff" stop-opacity="0"/></linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path d="M83 103 L8 137 L95 126 L148 116Z" fill="url(#afterburner)" opacity=".95" filter="url(#glow)"/>
+        <path d="M105 103 L30 145 L127 119 L168 111Z" fill="#26dfff" opacity=".28"/>
+        <path d="M174 92 L116 19 L185 38 L253 91 L230 112Z" fill="url(#wing)" stroke="#f9df83" stroke-width="2"/>
+        <path d="M188 105 L120 169 L202 142 L273 111 L244 98Z" fill="#536887" stroke="#9eb5d3" stroke-width="1.5"/>
+        <path d="M210 91 L187 51 L214 25 L245 86Z" fill="#e2b832" stroke="#ffe58a" stroke-width="2"/>
+        <path d="M207 101 L181 137 L218 128 L247 105Z" fill="#a7b8cf"/>
+        <path d="M58 102 Q120 92 188 83 L369 45 Q395 40 410 46 Q387 63 351 78 L249 112 Q202 127 151 124 L72 116Z" fill="url(#fuselage)" stroke="#eef6ff" stroke-width="2"/>
+        <path d="M245 83 Q278 60 326 57 L357 57 Q323 79 274 91Z" fill="url(#glass)" stroke="#d9fbff" stroke-width="2"/>
+        <path d="M255 85 Q290 69 330 64" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+        <path d="M72 105 L153 100 L235 92" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"/>
+        <path d="M148 116 L225 110 L351 76" fill="none" stroke="#334866" stroke-width="2" opacity=".8"/>
+        <path d="M105 108 L69 111 L45 121 L100 116Z" fill="#243a59"/>
+        <path d="M82 109 L32 121 L15 132 L83 117Z" fill="#e4c04d"/>
+        <path d="M196 91 L210 77 L222 82 L212 99Z" fill="#fff1b0" opacity=".8"/>
+        <path d="M357 58 L397 48" stroke="#fff" stroke-width="2" opacity=".8"/>
+        <circle cx="104" cy="112" r="3" fill="#52f4ff" filter="url(#glow)"/>
+        <path d="M124 120 L184 119" stroke="#f9d45b" stroke-width="2" opacity=".8"/>
       </svg>
     </div>
     <div class="multiplier" id="multiplier">1.00<span>x</span></div>
