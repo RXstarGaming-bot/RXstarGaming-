@@ -3,7 +3,7 @@
 -- Uses documented ViceHook Lua APIs only.
 
 local MOD_NAME = "SixM-ModMenu"
-local MOD_VERSION = "0.3.0"
+local MOD_VERSION = "0.3.1"
 
 local settings = vh.settings({
     { key = "show_speed", label = "Show vehicle speed", default = true },
@@ -25,9 +25,9 @@ end
 
 local function current_vehicle()
     local ped = vh.native("PLAYER::PLAYER_PED_ID")
-    if not ped or ped == 0 then return nil end
+    if not ped then return nil end
     local vehicle = vh.native("PED::GET_VEHICLE_PED_IS_USING", ped, false)
-    if not vehicle or vehicle == 0 then return nil end
+    if not vehicle then return nil end
     return vehicle
 end
 
@@ -61,7 +61,7 @@ local paint_presets = {
 
 local function apply_paint(preset)
     if not vh.has("vehicle_paint_nearest") then
-        return notify("Paint presets need a newer ViceHook API.")
+        return notify("Paint presets need ViceHook 0.27.0 or newer.")
     end
 
     local vehicle = current_vehicle()
@@ -104,9 +104,11 @@ home:link("Style & emotes", style_page)
 home:link("World tools", world_page)
 home:link("Diagnostics", diagnostics_page)
 home:link("About SixM-ModMenu", about_page)
-home:info("Open with the framework menu, or press F10.")
+home:info("Open from Lua Mods, or press Page Up while the menu is closed.")
 
-vh.hotkey("F10", function() home:open() end)
+-- Page Up is used instead of F10 to avoid function-key conflicts and to
+-- match the ViceHook offline test harness key set.
+vh.hotkey("PAGEUP", function() home:open() end)
 
 vh.on_frame(function()
     if not settings.show_speed then return end
@@ -118,13 +120,13 @@ vh.on_frame(function()
 
     local multiplier = settings.speed_unit == "mph" and 2.236936 or 3.6
     local value = speed * multiplier
-    local text = string.format("%d %s", math.floor(value + 0.5), settings.speed_unit)
+    local speed_text = string.format("%d %s", math.floor(value + 0.5), settings.speed_unit)
 
     vh.draw.rect(0.84, 0.91, 0.14, 0.065, 0x10101BE8)
-    vh.draw.text(text, 0.84, 0.895, 0.027, 0xFFFFFFFF, 0)
+    vh.draw.text(speed_text, 0.84, 0.895, 0.027, 0xFFFFFFFF, 0)
     if settings.show_brand then
         vh.draw.text("RXstarGaming", 0.84, 0.93, 0.014, 0xBBA6EFFF, 0)
     end
 end)
 
-notify("Loaded. Press F10 to open SixM-ModMenu.")
+notify("Loaded. Press Page Up to open SixM-ModMenu.")
