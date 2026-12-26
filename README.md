@@ -1,31 +1,38 @@
-# JetRushX
+# JetRushX — RXstarGaming
 
-A free, mobile-first HTML5 arcade flight game for RXstarGaming.
+A free, mobile-first HTML5 plane-journey arcade game.
 
-## Run locally
-Open `index.html` in a modern browser. Phaser 3.80.1 is loaded from jsDelivr, so an internet connection is needed for the game engine.
+## Current version
+- Follow-plane camera feel: the aircraft stays in view while scenery scrolls by.
+- Five destination phases with different sky and terrain palettes.
+- Six unlockable aircraft with different speed, shield and handling stats.
+- Four upgrade paths: turbo engine, meteor shield, flight control and reinforced hull.
+- Meteors / space rocks, collision feedback and a simple burst effect.
+- Earn fictional points by completing flights; use those points in the hangar.
+- Local progress saving with browser localStorage.
+- Touch steering and keyboard steering.
 
-## Gameplay
-- Start a flight without spending points.
-- The multiplier and current flight score increase while airborne.
-- Land to add the current flight score to your saved virtual points.
-- If the flight ends first, only the unbanked round score is lost.
-- Progress is saved locally in the browser with localStorage.
+## Run
+Open `index.html` in a modern browser. Phaser 3.80.1 loads from jsDelivr, so an internet connection is required for the engine.
 
 ## Controls
-- Touch: tap the game area or the Start/Land buttons.
-- Desktop: click the game area or the Start/Land buttons.
+- Start flight and use Land & Save Points when you want to bank the current flight score.
+- Steer with the on-screen left/right buttons or keyboard arrows / A-D.
+- Reach a station to unlock the next destination phase.
 
-## Project structure
-- `index.html` — page shell and interface
+## Project files
+- `index.html` — page layout and interface
 - `styles.css` — responsive visual design
-- `src/game.js` — Phaser scene, flight loop, scoring and local save
+- `src/game.js` — Phaser scene, flight loop, store, upgrades and local save
 
-## Blogger embedding
-After hosting this repository as a static site, embed the hosted game URL in a Blogger page using an iframe. Keep the game on its own hosted origin rather than pasting the full game engine into a Blogger post.
+## Blogger
+Host this static site and embed its URL in a Blogger page with an iframe.
 
 ## Safety and scope
-JetRushX is an arcade score game only. Points are fictional, non-transferable, have no cash value, and cannot be purchased, wagered, or cashed out. No payment or account system is included.
+JetRushX is a fictional arcade score game. Points are earned through play and used only for in-game aircraft and upgrades. They are non-transferable, have no cash value, cannot be purchased or cashed out, and are never wagered. No payment or account system is included.
 
-## Future compatibility
-The game logic is kept separate from platform-specific integrations. A future YouTube Playables adapter can be considered if access is approved; no Playables SDK is included at this stage.
+## Attribution
+Made by RXstarGaming using AI.
+
+## Future platform compatibility
+The game remains a platform-neutral HTML5 project. A YouTube Playables adapter may be considered only if access is approved; no Playables SDK is included yet.
