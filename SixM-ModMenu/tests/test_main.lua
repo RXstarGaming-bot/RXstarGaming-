@@ -40,6 +40,14 @@ test("paint page exposes six cosmetic presets", function()
   eq(labels[6], "Sunset Gold")
 end)
 
+test("paint preset applies a cosmetic body colour to the current vehicle", function()
+  fake.load("mod")
+  local car = fake.vehicle(0x1234)
+  fake.enter(car)
+  fake.select("SixM-ModMenu: Paint", "RX Purple")
+  ok(car.paint and car.paint[1], "body paint slot should receive a preset")
+end)
+
 test("speed HUD draws a km/h readout while in a vehicle", function()
   fake.natives["ENTITY::GET_ENTITY_SPEED"] = function() return 10 end
   fake.load("mod")
