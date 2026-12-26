@@ -1,115 +1,96 @@
--- SixM-ModMenu
--- Original offline single-player menu for a compatible ViceHook Lua runtime.
--- API calls are guarded; unsupported functions are not guessed or silently invoked.
+-- SixM-ModMenu | RXstarGaming
+-- Original offline story-mode Lua mod for a compatible ViceHook runtime.
+-- Uses documented menu, settings, native, drawing and hotkey APIs.
+-- No online features, memory patching, console bypasses or weapon-related functions.
 
 local MOD_NAME = "SixM-ModMenu"
-local state = {
-    god_mode = false,
-    wanted_zero = false,
-}
+
+local settings = vh.settings({
+    { key = "show_speed", label = "Show vehicle speed", default = true },
+    { key = "speed_unit", label = "Speed unit", default = "km/h", options = { "km/h", "mph" } },
+    { key = "show_brand", label = "Show RXstarGaming label", default = true }
+})
+
+local home = vh.page(MOD_NAME)
+local vehicle_page = vh.page("SixM-ModMenu: Vehicle")
+local style_page = vh.page("SixM-ModMenu: Style")
+local world_page = vh.page("SixM-ModMenu: World")
+local about_page = vh.page("SixM-ModMenu: About")
 
 local function notify(message)
-    if vh and vh.notify then
-        vh.notify("SixM-ModMenu: " .. tostring(message))
-    end
+    vh.notify(MOD_NAME .. ": " .. tostring(message))
 end
 
-local function native(name, ...)
-    if not (vh and vh.native) then
-        notify("Native API unavailable in this runtime.")
-        return nil
-    end
-
-    local ok, result = pcall(vh.native, name, ...)
-    if not ok then
-        notify("This game build does not expose " .. name)
-        return nil
-    end
-    return result
+local function current_vehicle()
+    local ped = vh.native("PLAYER::PLAYER_PED_ID")
+    if not ped then return nil end
+    local vehicle = vh.native("PED::GET_VEHICLE_PED_IS_USING", ped, false)
+    if not vehicle or vehicle == 0 then return nil end
+    return vehicle
 end
 
-local function player_ped()
-    return native("PLAYER::PLAYER_PED_ID")
-end
-
-local function set_god_mode(enabled)
-    local ped = player_ped()
-    if not ped then return end
-
-    local result = native("ENTITY::SET_ENTITY_INVINCIBLE", ped, enabled == true)
-    if result == nil then
-        notify("God Mode could not be applied on this build.")
+local function repair_vehicle()
+    local vehicle = current_vehicle()
+    if not vehicle then
+        notify("Get into a vehicle first.")
         return
     end
-
-    state.god_mode = enabled == true
-    notify(state.god_mode and "God Mode ON (offline)" or "God Mode OFF")
+    vh.native("VEHICLE::SET_VEHICLE_FIXED", vehicle)
+    notify("Vehicle repair requested.")
 end
 
-local function restore_health()
-    local ped = player_ped()
-    if not ped then return end
-
-    local max_health = native("ENTITY::GET_ENTITY_MAX_HEALTH", ped)
-    if type(max_health) ~= "number" then
-        notify("Health restore is not available on this build.")
+local function clean_vehicle()
+    local vehicle = current_vehicle()
+    if not vehicle then
+        notify("Get into a vehicle first.")
         return
     end
-
-    native("ENTITY::SET_ENTITY_HEALTH", ped, max_health, 0)
-    notify("Health restored")
+    vh.native("VEHICLE::SET_VEHICLE_DIRT_LEVEL", vehicle, 0.0)
+    notify("Vehicle cleaned.")
 end
 
-local function clear_wanted_level()
-    local player = native("PLAYER::PLAYER_ID")
-    if player == nil then return end
+vehicle_page:action("Repair current vehicle", repair_vehicle)
+vehicle_page:action("Clean current vehicle", clean_vehicle)
+vehicle_page:info("Vehicle appearance and repair only. More options require API checks.")
 
-    native("PLAYER::SET_PLAYER_WANTED_LEVEL", player, 0, false)
-    native("PLAYER::SET_PLAYER_WANTED_LEVEL_NOW", player, false)
-    state.wanted_zero = true
-    notify("Wanted level cleared")
-end
+style_page:info("Original emotes and cosmetic presets are planned.")
+style_page:info("Only original or properly licensed animation assets will be included.")
 
-local function build_menu()
-    if not (vh and vh.page) then
-        return
+world_page:info("Time, weather and saved-location tools are being checked against the installed API.")
+world_page:info("No unsupported native calls are made from this page.")
+
+about_page:info("SixM-ModMenu • RXstarGaming")
+about_page:info("Original community project. Not affiliated with Rockstar Games.")
+about_page:info("Offline story mode only.")
+
+home:link("Vehicle tools", vehicle_page)
+home:link("Style & emotes", style_page)
+home:link("World tools", world_page)
+home:link("About SixM-ModMenu", about_page)
+home:info("Open with the framework menu, or press F10.")
+
+vh.hotkey("F10", function()
+    home:open()
+end)
+
+vh.on_frame(function()
+    if not settings.show_speed then return end
+
+    local vehicle = current_vehicle()
+    if not vehicle then return end
+
+    local speed = vh.native("ENTITY::GET_ENTITY_SPEED", vehicle)
+    if type(speed) ~= "number" then return end
+
+    local value = speed * (settings.speed_unit == "mph" and 2.236936 or 3.6)
+    local label = settings.speed_unit
+    local text = string.format("%d %s", math.floor(value + 0.5), label)
+
+    vh.draw.rect(0.84, 0.91, 0.14, 0.065, 0x10101BE8)
+    vh.draw.text(text, 0.84, 0.895, 0.027, 0xFFFFFFFF, 0)
+    if settings.show_brand then
+        vh.draw.text("RXstarGaming", 0.84, 0.93, 0.014, 0xBBA6EFFF, 0)
     end
+end)
 
-    local page = vh.page(MOD_NAME)
-
-    page:action("God Mode: ON", function()
-        set_god_mode(true)
-    end)
-
-    page:action("God Mode: OFF", function()
-        set_god_mode(false)
-    end)
-
-    page:action("Restore Health", restore_health)
-    page:action("Clear Wanted Level", clear_wanted_level)
-
-    page:action("Money Options (not ready)", function()
-        notify("Disabled: no verified supported money API for this build yet.")
-    end)
-
-    page:action("Unlock Everything (not ready)", function()
-        notify("Disabled: requires a verified wardrobe/unlock API and save-safety tests.")
-    end)
-
-    page:action("Dances & Emotes (coming soon)", function()
-        notify("Original/authorized animation pack is being prepared.")
-    end)
-
-    page:action("Vehicle Tools (coming soon)", function()
-        notify("Vehicle API compatibility is being checked.")
-    end)
-
-    page:action("World & Teleports (coming soon)", function()
-        notify("World API compatibility is being checked.")
-    end)
-end
-
-local ok, err = pcall(build_menu)
-if not ok then
-    notify("Menu failed to initialize: " .. tostring(err))
-end
+notify("Loaded. Press F10 to open SixM-ModMenu.")
