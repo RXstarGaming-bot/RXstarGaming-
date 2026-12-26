@@ -72,64 +72,52 @@ function drawSky(t){
  ctx.fillStyle='#d6e2e9';ctx.globalAlpha=.23;for(let i=0;i<12;i++)cloud(i*W/10,H*.78+(i%3)*20,.9,.5);ctx.globalAlpha=1;
 }
 function drawPlane(x,y,size,tilt,index,scale=1){
- const p=fleet[index]||fleet[0];ctx.save();ctx.translate(x,y);ctx.rotate(tilt);ctx.scale(size/220*scale,size/220*scale,1);
- // soft shadow
+ const p=fleet[index]||fleet[0];ctx.save();ctx.translate(x,y);ctx.rotate(tilt);ctx.scale(size/220*scale,size/220*scale);
  ctx.fillStyle='#10223855';ctx.beginPath();ctx.ellipse(0,18,93,14,0,0,Math.PI*2);ctx.fill();
- // shape variants, side-on profile similar to reference's yellow-black jet, with individually proportioned silhouettes
- ctx.fillStyle=p.body;ctx.strokeStyle='#17283b';ctx.lineWidth=2.2;
- if(p.shape===4||p.shape===8){ // airliner / cargo
-  path([[-104,2],[-72,-5],[-45,-11],[-27,-29],[0,-28],[24,-11],[76,-6],[105,0],[75,8],[22,12],[0,30],[-27,29],[-47,12],[-90,9]]);ctx.fill();ctx.stroke();
-  ctx.fillStyle=p.accent;ctx.fillRect(-73,-5,140,5);
-  if(p.shape===8){ctx.fillStyle=p.body;for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(-30+i*20,10,8,6,0,0,Math.PI*2);ctx.fill();ctx.stroke()}}
- }else if(p.shape===3||p.shape===6||p.shape===9){ // angular interceptor
-  path([[-108,0],[-42,-9],[-12,-38],[10,-38],[26,-10],[105,-1],[30,12],[12,35],[-10,35],[-34,12]]);ctx.fill();ctx.stroke();
-  ctx.fillStyle=p.accent;path([[-35,-8],[-10,-34],[0,-34],[-12,-7],[45,4],[8,7]]);ctx.fill();
- }else{ // swept business / sport jet
-  path([[-108,0],[-64,-7],[-35,-13],[-17,-35],[4,-33],[22,-12],[100,-2],[77,8],[21,12],[4,30],[-17,30],[-39,12],[-88,8]]);ctx.fill();ctx.stroke();
-  ctx.fillStyle=p.accent;path([[-49,-10],[-18,-31],[-7,-31],[-22,-8],[50,2],[15,7]]);ctx.fill();
- }
- // tailfin, engines, cockpit
- ctx.fillStyle=p.accent;path([[-83,-5],[-102,-25],[-91,-26],[-57,-7]]);ctx.fill();
- ctx.fillStyle='#17283b';ctx.beginPath();ctx.ellipse(-42,12,12,5,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(44,12,12,5,0,0,Math.PI*2);ctx.fill();
+ const silhouettes=[
+ [[-108,0],[-67,-7],[-36,-12],[-18,-34],[3,-32],[21,-12],[103,-2],[76,8],[22,12],[3,29],[-18,29],[-39,12],[-91,8]],
+ [[-108,0],[-55,-8],[-24,-18],[-5,-43],[13,-38],[29,-13],[105,-1],[69,12],[20,15],[4,32],[-15,28],[-38,11],[-94,7]],
+ [[-108,0],[-74,-5],[-48,-9],[-25,-25],[-7,-39],[11,-35],[26,-10],[99,-1],[79,7],[28,10],[9,24],[-13,27],[-43,11],[-93,7]],
+ [[-108,0],[-51,-10],[-14,-42],[8,-39],[28,-12],[108,-1],[32,13],[13,39],[-8,39],[-30,13],[-97,8]],
+ [[-108,0],[-72,-5],[-42,-10],[-25,-28],[-5,-29],[22,-10],[110,-1],[77,8],[25,11],[6,27],[-20,28],[-43,11],[-92,8]],
+ [[-108,0],[-56,-8],[-27,-28],[-8,-46],[11,-42],[28,-13],[105,-1],[30,13],[12,35],[-9,36],[-32,12],[-95,8]],
+ [[-108,0],[-48,-9],[-10,-48],[13,-43],[30,-12],[108,-1],[31,12],[13,42],[-10,40],[-34,12],[-96,8]],
+ [[-108,0],[-74,-6],[-42,-15],[-22,-31],[0,-34],[22,-11],[103,-2],[83,8],[23,13],[0,26],[-24,25],[-47,11],[-92,7]],
+ [[-108,0],[-72,-6],[-48,-11],[-30,-29],[-4,-31],[25,-13],[109,-1],[79,9],[24,13],[3,32],[-25,31],[-49,12],[-96,8]],
+ [[-108,0],[-48,-10],[-18,-50],[7,-46],[31,-12],[110,-1],[30,12],[9,45],[-14,42],[-37,12],[-97,8]],
+ [[-108,0],[-70,-6],[-39,-13],[-20,-32],[1,-34],[24,-12],[100,-1],[80,8],[22,12],[2,27],[-20,26],[-43,12],[-91,8]],
+ [[-108,0],[-58,-9],[-28,-20],[-10,-44],[13,-40],[32,-11],[110,-1],[31,13],[12,37],[-11,38],[-35,12],[-96,8]]
+ ];
+ ctx.fillStyle=p.body;ctx.strokeStyle='#17283b';ctx.lineWidth=2.2;path(silhouettes[p.shape]);ctx.fill();ctx.stroke();
+ ctx.fillStyle=p.accent;
+ if([3,5,6,9,11].includes(p.shape)){path([[-48,-9],[-13,-42],[1,-40],[-17,-8],[48,2],[12,8]]);ctx.fill()}
+ else {path([[-48,-9],[-20,-30],[-7,-30],[-23,-7],[48,2],[12,8]]);ctx.fill()}
+ ctx.fillStyle='#17283b';
+ const engines=p.shape===8?4:(p.shape===4?2:2);
+ for(let i=0;i<engines;i++){let ex=engines===4?-34+i*22:(i===0?-39:42);ctx.beginPath();ctx.ellipse(ex,12,engines===4?7:11,5,0,0,Math.PI*2);ctx.fill()}
  ctx.fillStyle='#a9d9ee';ctx.beginPath();ctx.ellipse(50,-4,22,5,-.1,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#eaf8ff';ctx.lineWidth=1;ctx.stroke();
- ctx.fillStyle='#fff';ctx.globalAlpha=.6;ctx.fillRect(-5,-3,45,1.5);ctx.globalAlpha=1;
+ ctx.fillStyle=p.accent;path([[-83,-5],[-102,-25],[-91,-26],[-57,-7]]);ctx.fill();
  ctx.restore();
 }
 function drawFlight(t){
+ if(flightTime<4.5){
+  drawAirport(t);
+  const lift=Math.min(1,flightTime/4.5),x=W*(.22+.36*lift),y=H*(.70-.16*lift);
+  // Runway movement gives a clear acceleration cue before the aircraft lifts away.
+  ctx.save();ctx.globalAlpha=1-lift*.75;ctx.strokeStyle='#fff';ctx.lineWidth=2;
+  for(let i=0;i<7;i++){let yy=H*(.76+i*.045);ctx.fillRect(((i*W*.21-flightTime*W*.22)%(W+80)+W+80)%(W+80),yy,34+lift*18,3)}
+  ctx.restore();
+  drawPlane(x,y,Math.min(W,H)*(.22+.05*lift),-.02-lift*.19,selected,1.1);
+  if(flightTime>2.6){cloud(W*.76,H*.48,.65,.4)}
+  return;
+ }
  drawSky(t);
- const p=fleet[selected],u=Math.min(1,flightTime/4.5);
- let x=W*(.22+.43*Math.min(1,flightTime/12)),y=H*(.62-.34*u)+Math.sin(t*1.3)*H*.012;
- let tilt=flightTime<4.5?-.16*(flightTime/4.5):-.04+Math.sin(t*.7)*.025;
- // route trails and subtle speed streaks
+ const u=Math.min(1,(flightTime-4.5)/7.5);
+ const x=W*(.58+.16*u)+Math.sin(t*.42)*W*.018;
+ const y=H*(.54-.17*u)+Math.sin(t*1.3)*H*.012;
+ const tilt=-.035+Math.sin(t*.7)*.025;
  ctx.strokeStyle='#fff8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-90,y+20);ctx.quadraticCurveTo(x-160,y+34,x-230,y+46);ctx.stroke();
- drawPlane(x,y,Math.min(W,H)*.28,tilt,selected,1.15);
- // sunlit cloud wisps
+ drawPlane(x,y,Math.min(W,H)*.29,tilt,selected,1.18);
  for(let i=0;i<5;i++){let xx=((i*230-t*32)%(W+260)+W+260)%(W+260)-130;cloud(xx,H*(.72+i%2*.08),.7,.18)}
 }
-function frame(ts){let dt=Math.min(.05,(ts-last)/1000||0);last=ts;sceneTime+=dt;
- if(mode==='airport'){airportBlend=Math.min(1,airportBlend+dt*.6);drawAirport(sceneTime)}
- else{drawFlight(sceneTime)}
- requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-function setHud(){ $('bank').textContent=bank.toLocaleString();$('score').innerHTML=Math.floor(points).toLocaleString()+' <small>PTS</small>'; }
-function startFlight(){if(mode!=='airport')return;mode='flight';flightTime=0;points=0;$('phase').textContent='IN FLIGHT · ROUTE IN PROGRESS';$('subline').textContent='Points are earned as you complete the route';$('status').textContent='Climbing out. Watch the aircraft cross the sky.';$('flightBtn').textContent='END FLIGHT';toast('Flight started — enjoy the route');}
-function endFlight(){if(mode!=='flight')return;mode='airport';let earned=Math.floor(points);bank+=earned;save();$('phase').textContent='AIRPORT · FLIGHT COMPLETE';$('subline').textContent='+'+earned.toLocaleString()+' career points added';$('status').textContent='Flight complete. Your earned points have been added to your career total.';$('flightBtn').textContent='START FLIGHT';$('bank').textContent=bank.toLocaleString();toast('+'+earned.toLocaleString()+' points earned');points=0;setHud();}
-function tick(){if(mode==='flight'){flightTime+=.05;points+=Math.max(1,Math.round(2.1*fleet[selected].speed));setHud();$('subline').textContent='ROUTE '+Math.floor(flightTime*18)+' km  ·  '+fleet[selected].type.toUpperCase();if(flightTime>3){$('phase').textContent='CRUISING ALTITUDE';$('status').textContent='Aircraft stable. End your flight whenever you are ready to bank your points.'}}}
-setInterval(tick,50);
-$('flightBtn').onclick=()=>mode==='airport'?startFlight():endFlight();
-$('hangarBtn').onclick=()=>openSheet('fleet');$('closeSheet').onclick=()=> $('overlay').classList.remove('show');
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>openSheet(b.dataset.tab));
-function openSheet(which){tab=which;$('overlay').classList.add('show');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===which));renderSheet()}
-function renderSheet(){
- const body=$('sheetBody');
- if(tab==='fleet'){
- $('sheetTitle').textContent='Aircraft Hangar';$('sheetDesc').textContent='12 individually styled aircraft. Select an owned aircraft or unlock a new one with career points.';
- body.innerHTML='<div class="statsGrid" style="margin-bottom:13px"><div class="statBox"><strong>'+owned.length+'/12</strong><small>Aircraft owned</small></div><div class="statBox"><strong>'+bank.toLocaleString()+'</strong><small>Available points</small></div><div class="statBox"><strong>'+fleet[selected].name+'</strong><small>Selected aircraft</small></div></div><div class="fleet" id="fleet"></div>';
- const grid=$('fleet');fleet.forEach((p,i)=>{let card=document.createElement('article');card.className='planeCard'+(i===selected?' selected':'');let preview=document.createElement('canvas');preview.width=300;preview.height=110;let pc=preview.getContext('2d');let g=pc.createLinearGradient(0,0,0,110);g.addColorStop(0,'#b9d4e5');g.addColorStop(1,'#435f7b');pc.fillStyle=g;pc.fillRect(0,0,300,110);pc.save();pc.translate(150,58);pc.scale(.9,.9);pc.fillStyle=p.body;pc.strokeStyle='#1b2d40';pc.lineWidth=2;pc.beginPath();pc.moveTo(-115,0);pc.lineTo(-55,-10);pc.lineTo(-20,-35);pc.lineTo(3,-33);pc.lineTo(26,-12);pc.lineTo(112,-2);pc.lineTo(70,9);pc.lineTo(20,13);pc.lineTo(2,31);pc.lineTo(-20,30);pc.lineTo(-43,12);pc.closePath();pc.fill();pc.stroke();pc.fillStyle=p.accent;pc.beginPath();pc.moveTo(-45,-10);pc.lineTo(-18,-31);pc.lineTo(-8,-31);pc.lineTo(-22,-7);pc.lineTo(55,1);pc.lineTo(12,8);pc.closePath();pc.fill();pc.fillStyle='#17283b';pc.beginPath();pc.ellipse(-35,13,12,5,0,0,7);pc.ellipse(43,13,12,5,0,0,7);pc.fill();pc.fillStyle='#b8e8fa';pc.beginPath();pc.ellipse(51,-4,21,5,0,0,7);pc.fill();pc.restore();card.appendChild(preview);let name=document.createElement('b');name.textContent=p.name;card.appendChild(name);let desc=document.createElement('small');desc.textContent=p.type+' · '+p.desc;card.appendChild(desc);let btn=document.createElement('button');let has=owned.includes(i);btn.textContent=has?(i===selected?'✓ SELECTED':'SELECT AIRCRAFT'):'UNLOCK · '+p.cost.toLocaleString()+' PTS';btn.className=has&&i!==selected?'primary':'';btn.onclick=()=>{if(has){selected=i;renderSheet();toast(p.name+' selected')}else if(bank>=p.cost){bank-=p.cost;owned.push(i);selected=i;save();$('bank').textContent=bank.toLocaleString();renderSheet();toast(p.name+' unlocked!')}else toast('You need '+(p.cost-bank).toLocaleString()+' more points')};card.appendChild(btn);grid.appendChild(card)});
- }else if(tab==='career'){$('sheetTitle').textContent='Pilot Career';$('sheetDesc').textContent='Your progress is saved on this device.';body.innerHTML='<div class="statsGrid"><div class="statBox"><strong>'+bank.toLocaleString()+'</strong><small>Career points</small></div><div class="statBox"><strong>'+owned.length+'</strong><small>Aircraft unlocked</small></div><div class="statBox"><strong>'+fleet[selected].speed.toFixed(2)+'×</strong><small>Aircraft speed rating</small></div></div><p>Complete flights to earn points. Use your points to unlock new aircraft in the hangar. Progress is stored locally in this browser.</p>'}
- else{$('sheetTitle').textContent='Flight Guide';$('sheetDesc').textContent='A simple, score-based arcade flight experience.';body.innerHTML='<p><b>1. Choose an aircraft.</b> Open the hangar and select any aircraft you own.</p><p><b>2. Start your route.</b> The aircraft accelerates into the sky and begins its flight.</p><p><b>3. Earn points.</b> Points accumulate during your flight based on time and your aircraft performance.</p><p><b>4. Complete your flight.</b> Press END FLIGHT to return to the airport and add the points to your career balance.</p><p>JetRushX uses fictional, non-transferable arcade points only. There are no wagers, deposits, cash prizes or real-money purchases.</p>'}
-}
-$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show')});
-setHud();
-})();
-</script><script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script></body></html>
+>
