@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#10182b"><title>JetRushX V8 — RXstarGaming</title>
+<meta name="theme-color" content="#10182b"><link rel="manifest" href="./manifest.webmanifest"><title>JetRushX V8 — RXstarGaming</title>
 <style>
 :root{--ink:#edf4ff;--muted:#a9bad2;--gold:#ffd45a;--panel:#101a2ce8;--line:#ffffff20;--green:#58e0a0}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10182b;color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}button{font:inherit;color:inherit;border:1px solid var(--line);background:#1a2941;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer}button:active{transform:scale(.98)}button.primary{background:linear-gradient(135deg,#ffe17b,#ffb52e);color:#1b2333;border:0}button:disabled{opacity:.4;cursor:not-allowed}
@@ -132,4 +132,4 @@ function renderSheet(){
 $('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show')});
 setHud();
 })();
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}</script></body></html>
