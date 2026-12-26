@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#100522"><title>JetRushX V4 | RXstarGaming</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="hangar" class="screen hangar-screen">
+<header class="topbar"><div class="brand"><b>RX<span>star</span>GAMING</b><small>JETRUSHX / V4</small></div><div class="wallet"><small>YOUR POINTS</small><b id="hangarPoints">100,000</b></div></header>
+<main class="hangar-main"><div class="hangar-title"><span class="eyebrow">FLIGHT DIVISION · 01</span><h1>CHOOSE YOUR<br><em>SKY MACHINE.</em></h1><p>Pick your aircraft. Tune its look. Then fly.</p></div>
+<div class="showcase"><canvas id="hangarCanvas"></canvas><div class="showcase-caption"><span id="hangarPlaneName">NOVA X</span><small>3D AIRCRAFT PREVIEW</small></div><button id="rotateHint" class="rotate-hint" aria-label="Rotate aircraft">⟳</button></div>
+<section class="hangar-controls"><div class="section-head"><span>SELECT AIRCRAFT</span><small id="planeCount">01 / 06</small></div><div class="fleet" id="fleet">
+<button class="fleet-card active" data-plane="0"><span class="mini-plane">✈</span><b>NOVA X</b><small>ALL-ROUNDER</small></button>
+<button class="fleet-card" data-plane="1"><span class="mini-plane">✈</span><b>VIPER GT</b><small>RACER</small></button>
+<button class="fleet-card" data-plane="2"><span class="mini-plane">✈</span><b>PHANTOM</b><small>STEALTH</small></button>
+<button class="fleet-card" data-plane="3"><span class="mini-plane">✈</span><b>ORBITAL</b><small>SPACECRAFT</small></button>
+<button class="fleet-card" data-plane="4"><span class="mini-plane">✈</span><b>SKY TITAN</b><small>HEAVY</small></button>
+<button class="fleet-card" data-plane="5"><span class="mini-plane">✈</span><b>COMET R</b><small>EXPERIMENTAL</small></button>
+</div>
+<div class="customize"><div><label>BODY FINISH</label><div class="swatches"><button class="swatch active" data-paint="#8065ff" style="--sw:#8065ff"></button><button class="swatch" data-paint="#16cce5" style="--sw:#16cce5"></button><button class="swatch" data-paint="#ff9c43" style="--sw:#ff9c43"></button><button class="swatch" data-paint="#f04c9c" style="--sw:#f04c9c"></button><button class="swatch" data-paint="#e7efff" style="--sw:#e7efff"></button><button class="swatch" data-paint="#55d69a" style="--sw:#55d69a"></button></div></div><div><label>ENGINE GLOW</label><div class="swatches"><button class="trail active" data-trail="#6beaff" style="--sw:#6beaff"></button><button class="trail" data-trail="#ffae5b" style="--sw:#ffae5b"></button><button class="trail" data-trail="#c18aff" style="--sw:#c18aff"></button><button class="trail" data-trail="#78ffb5" style="--sw:#78ffb5"></button></div></div></div>
+<button id="enterFlight" class="launch-btn">ENTER FLIGHT <span>→</span></button></section>
+</main><footer>RXSTARGAMING · FREE FLIGHT ARCADE</footer></div>
+<div id="game" class="screen game-screen hidden">
+<canvas id="flightCanvas"></canvas><div class="game-vignette"></div>
+<header class="game-top"><button id="backHangar" class="icon-btn" aria-label="Back to hangar">←</button><div class="game-brand">JETRUSH<span>X</span></div><div class="points-pill"><small>POINTS</small><b id="gamePoints">100,000</b></div></header>
+<div class="flight-zone"><small id="zoneKicker">FLIGHT ZONE 01</small><b id="zoneName">EARTH ORBIT</b><span id="zoneSub">BLUE PLANET · ASCENT</span></div>
+<div class="flight-readout"><div class="multiplier" id="multiplier">1.00<span>×</span></div><div class="score-label">FLIGHT SCORE</div><div class="flight-score" id="flightScore">0</div></div>
+<div class="flight-bottom"><div class="challenge-row"><label for="challenge">SCORE CHALLENGE</label><select id="challenge"><option value="500">500 POINTS</option><option value="1000" selected>1,000 POINTS</option><option value="2500">2,500 POINTS</option><option value="5000">5,000 POINTS</option><option value="10000">10,000 POINTS</option></select></div>
+<div class="challenge-progress"><div class="progress-copy"><span id="challengeText">0 / 1,000</span><span id="challengeState">READY</span></div><div class="progress-track"><i id="challengeBar"></i></div></div>
+<div class="action-row"><button id="flyButton" class="action primary">✈ FLY</button><button id="claimButton" class="action claim" disabled>CLAIM SCORE</button></div><div class="tiny-message" id="gameMessage">Choose a score challenge, then fly. Your points are never staked.</div></div>
+<div id="result" class="result hidden"><div class="result-card"><small id="resultTag">FLIGHT RESULT</small><h2 id="resultTitle">FLIGHT COMPLETE</h2><b id="resultValue">+0</b><p id="resultText">Points added to your hangar.</p><button id="continueButton">CONTINUE</button></div></div>
+</div><script type="module" src="game.js"></script></body></html>
