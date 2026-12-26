@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b18"><title>JetRushX V5</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="phone">
+  <header class="top">
+    <div class="brand">Jet<span>RushX</span></div>
+    <div class="balance"><small>✦</small><strong id="balance">100,000</strong></div>
+    <button class="menu" id="reset" aria-label="Reset game">↻</button>
+  </header>
+  <div class="history" id="history"><span>1.24x</span><span>2.08x</span><span>1.11x</span><span>4.32x</span><span>3.06x</span><span>8.15x</span></div>
+  <section class="flight" id="flight">
+    <div class="planet planet-a"></div><div class="planet planet-b"></div>
+    <div class="stars"></div><div class="nebula"></div>
+    <div class="horizon"></div>
+    <div class="jet-wrap" id="jetWrap">
+      <svg class="jet" viewBox="0 0 300 130" role="img" aria-label="Jet aircraft">
+        <defs><linearGradient id="body" x1="0" x2="1"><stop stop-color="#f8faff"/><stop offset=".48" stop-color="#a9c3e8"/><stop offset="1" stop-color="#f5c83c"/></linearGradient><linearGradient id="flame"><stop stop-color="#20f6ff" stop-opacity="0"/><stop offset="1" stop-color="#27eaff"/></linearGradient></defs>
+        <path d="M10 75 Q70 67 127 55 L263 14 Q280 10 291 15 L220 59 Q190 76 148 80 L48 88Z" fill="url(#body)" stroke="#fff" stroke-width="2"/>
+        <path d="M119 58 L166 5 L207 10 L178 62Z" fill="#e5b92e" stroke="#fff1a6" stroke-width="2"/>
+        <path d="M120 77 L170 119 L203 111 L174 73Z" fill="#bd8c16"/>
+        <path d="M15 76 L0 70 L0 88 L30 86Z" fill="#a8d5f4"/>
+        <path d="M10 77 L-68 98 L5 84Z" fill="url(#flame)" class="flame"/>
+        <path d="M180 49 Q220 33 268 20" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+        <circle cx="151" cy="69" r="5" fill="#21e8ff"/>
+      </svg>
+    </div>
+    <div class="multiplier" id="multiplier">1.00<span>x</span></div>
+    <div class="flight-score"><span id="flightScore">0</span> POINTS</div>
+    <div class="round-state" id="roundState">READY FOR FLIGHT</div>
+    <div class="telemetry"><span>◉ LIVE FLIGHT</span><span id="distance">0 km</span><span>● ARCADE</span></div>
+  </section>
+  <section class="controls">
+    <div class="control-head"><span>FLIGHT CHALLENGES</span><span class="small-balance">BALANCE <b id="smallBalance">100,000</b></span></div>
+    <div class="challenge-grid">
+      <button class="challenge selected" data-target="1000"><b>1,000</b><small>POINT TARGET</small></button>
+      <button class="challenge" data-target="2500"><b>2,500</b><small>POINT TARGET</small></button>
+      <button class="challenge" data-target="5000"><b>5,000</b><small>POINT TARGET</small></button>
+      <button class="challenge" data-target="10000"><b>10,000</b><small>POINT TARGET</small></button>
+    </div>
+    <div class="actions">
+      <button class="primary" id="fly">START FLIGHT</button>
+      <button class="secondary" id="claim" disabled>CLAIM SCORE</button>
+    </div>
+    <div class="foot"><span id="targetLabel">TARGET: 1,000 POINTS</span><span id="best">BEST 0.00x</span></div>
+  </section>
+  <nav class="bottom"><span class="active">FLIGHT</span><span>HANGAR</span><span>RECORDS</span></nav>
+</main>
+<script src="game.js"></script>
+</body></html>
