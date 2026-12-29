@@ -1,0 +1,82 @@
+name: Publish JetRushX to itch.io
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-jetrushx-itchio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: itchio-jetrushx-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out game source
+        uses: actions/checkout@v4
+
+      - name: Verify game files
+        run: |
+          set -euo pipefail
+          test -s index.html
+          test -s styles.css
+          test -s src/game.js
+          echo "Root JetRushX HTML5 build files are present."
+
+      - name: Prepare clean HTML5 release
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          cp index.html styles.css release/
+          mkdir -p release/src
+          cp src/game.js release/src/
+          if [ -f THIRD_PARTY_NOTICES.md ]; then
+            cp THIRD_PARTY_NOTICES.md release/
+          fi
+          cat > release/README.txt <<'EOF'
+          JetRushX — RXstarGaming
+          Original free-to-play HTML5 arcade flight game.
+          Open index.html in a modern browser. An internet connection is required for the Three.js CDN dependency.
+          EOF
+          test -s release/index.html
+          test -s release/src/game.js
+
+      - name: Install Butler
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            https://broth.itch.ovh/butler/linux-amd64/LATEST/archive/default \
+            --output /tmp/butler.zip
+          unzip -q /tmp/butler.zip -d /tmp/butler
+          chmod +x /tmp/butler/butler
+          echo "/tmp/butler" >> "$GITHUB_PATH"
+          /tmp/butler/butler -V
+
+      - name: Verify itch.io account and publish JetRushX
+        env:
+          BUTLER_API_KEY: ${{ secrets.ITCHIO_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BUTLER_API_KEY:-}" ]; then
+            echo "::error::Repository secret ITCHIO_API_KEY is missing."
+            exit 1
+          fi
+
+          profile="$(curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${BUTLER_API_KEY}" \
+            https://api.itch.io/profile)"
+          username="$(printf '%s' "$profile" | jq -r '.user.username // empty')"
+          if [ "$username" != "rxstargaming" ]; then
+            echo "::error::Connected itch.io account username did not match rxstargaming. No upload was attempted."
+            exit 1
+          fi
+
+          butler push release rxstargaming/jetrushx:html5
+          echo "JetRushX HTML5 upload completed to rxstargaming/jetrushx."
