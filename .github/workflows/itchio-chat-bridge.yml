@@ -26,57 +26,42 @@ jobs:
           command="${COMMAND#/itchio }"
 
           if [ -z "${ITCHIO_API_KEY:-}" ]; then
-            report="## itch.io connection error\n\nThe repository secret `ITCHIO_API_KEY` is missing."
+            report="## itch.io connection error
+
+            The repository secret ITCHIO_API_KEY is missing."
           else
             case "$command" in
               profile)
                 data="$(curl --fail --silent --show-error -H "Authorization: Bearer ${ITCHIO_API_KEY}" https://api.itch.io/profile)"
-                report="$(printf '%s' "$data" | jq -r '"## itch.io profile\n\n- **Username:** " + (.user.username // "Unknown") + "\n- **Display name:** " + (.user.display_name // "Not set") + "\n- **Developer:** " + ((.user.developer // false) | tostring) + "\n- **Profile:** " + (.user.url // "Unavailable"))"
+                report="$(printf '%s' "$data" | jq -r '"## itch.io profile\n\nUsername: " + (.user.username // "Unknown") + "\nDisplay name: " + (.user.display_name // "Not set") + "\nDeveloper: " + ((.user.developer // false) | tostring) + "\nProfile: " + (.user.url // "Unavailable")')"
                 ;;
               games)
                 data="$(curl --fail --silent --show-error -H "Authorization: Bearer ${ITCHIO_API_KEY}" https://api.itch.io/profile/games)"
-                report="$(printf '%s' "$data" | jq -r '
-                  "## Your itch.io games\n\n**Total:** " + ((.games // []) | length | tostring) + "\n\n" +
-                  (if ((.games // []) | length) == 0 then "No games found on this account yet." else
-                    ((.games // []) | map(
-                      "- **" + (.title // "Untitled") + "**" +
-                      " (ID: " + (.id | tostring) + ")" +
-                      "\n  - Published: " + ((.published // false) | tostring) +
-                      " | Views: " + ((.views_count // 0) | tostring) +
-                      " | Downloads: " + ((.downloads_count // 0) | tostring) +
-                      " | Purchases: " + ((.purchases_count // 0) | tostring) +
-                      "\n  - " + (.url // "No public URL")
-                    ) | join("\n\n"))
-                  end)'
+                report="$(printf '%s' "$data" | jq -r '"## Your itch.io games\n\nTotal: " + ((.games // []) | length | tostring) + "\n\n" + ([.games[]? | "- **" + (.title // "Untitled") + "** (ID: " + (.id | tostring) + ")\n  Published: " + ((.published // false) | tostring) + " | Views: " + ((.views_count // 0) | tostring) + " | Downloads: " + ((.downloads_count // 0) | tostring) + " | Purchases: " + ((.purchases_count // 0) | tostring) + "\n  " + (.url // "No public URL")] | join("\n\n")))')"
                 ;;
               collections)
                 data="$(curl --fail --silent --show-error -H "Authorization: Bearer ${ITCHIO_API_KEY}" https://api.itch.io/profile/collections)"
-                report="$(printf '%s' "$data" | jq -r '
-                  "## Your itch.io collections\n\n**Total:** " + ((.collections // []) | length | tostring) + "\n\n" +
-                  (if ((.collections // []) | length) == 0 then "No collections found." else
-                    ((.collections // []) | map(
-                      "- **" + (.title // "Untitled") + "** (ID: " + (.id | tostring) + ")" +
-                      " | Games: " + ((.games_count // 0) | tostring) +
-                      " | Private: " + ((.private // false) | tostring) +
-                      "\n  - " + (.url // "No URL")
-                    ) | join("\n"))
-                  end)'
+                report="$(printf '%s' "$data" | jq -r '"## Your itch.io collections\n\nTotal: " + ((.collections // []) | length | tostring) + "\n\n" + ([.collections[]? | "- **" + (.title // "Untitled") + "** (ID: " + (.id | tostring) + ") | Games: " + ((.games_count // 0) | tostring) + " | Private: " + ((.private // false) | tostring) + "\n  " + (.url // "No URL")] | join("\n")))')"
                 ;;
               collection-games\ *)
                 collection_id="${command#collection-games }"
                 if ! [[ "$collection_id" =~ ^[0-9]+$ ]]; then
-                  report="Usage: `/itchio collection-games COLLECTION_ID`"
+                  report="Usage: /itchio collection-games COLLECTION_ID"
                 else
                   data="$(curl --fail --silent --show-error -H "Authorization: Bearer ${ITCHIO_API_KEY}" "https://api.itch.io/collections/${collection_id}/collection-games")"
-                  report="$(printf '%s' "$data" | jq -r '
-                    "## Games in collection " + "'"${collection_id}"'" + "\n\n" +
-                    (if ((.collection_games // []) | length) == 0 then "No games in this collection." else
-                      ((.collection_games // []) | map("- **" + (.game.title // ("Game ID " + (.game_id | tostring))) + "** (ID: " + (.game_id | tostring) + ")") | join("\n"))
-                    end)'
+                  report="$(printf '%s' "$data" | jq -r '"## Games in collection\n\n" + ([.collection_games[]? | "- **" + (.game.title // ("Game ID " + (.game_id | tostring))) + "** (ID: " + (.game_id | tostring) + ")"] | join("\n"))')"
                 fi
                 ;;
               *)
-                report="## itch.io bridge is ready\n\nAvailable read-only commands:\n- `/itchio profile`\n- `/itchio games`\n- `/itchio collections`\n- `/itchio collection-games COLLECTION_ID`\n\nCommands are accepted only from the repository owner. Publishing, file uploads, and game-page edits are not exposed by the official itch.io server API."
+                report="## itch.io bridge is ready
+
+                Available read-only commands:
+                - /itchio profile
+                - /itchio games
+                - /itchio collections
+                - /itchio collection-games COLLECTION_ID
+
+                Commands are accepted only from the repository owner. Game-page editing and binary uploads are not exposed by itch.io's documented server API."
                 ;;
             esac
           fi
