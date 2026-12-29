@@ -41,7 +41,7 @@ jobs:
               games)
                 data="$(curl --fail --silent --show-error -H "Authorization: Bearer ${ITCHIO_API_KEY}" https://api.itch.io/profile/games)"
                 count="$(printf '%s' "$data" | jq '.games | length')"
-                list="$(printf '%s' "$data" | jq -r '.games[]? | "- **" + (.title // "Untitled") + "** (ID: " + (.id | tostring) + ") | Published: " + ((.published // false) | tostring) + " | Views: " + ((.views_count // 0) | tostring) + " | Downloads: " + ((.downloads_count // 0) | tostring) + " | Purchases: " + ((.purchases_count // 0) | tostring) + "\n  " + (.url // "No public URL"))')"
+                list="$(printf '%s' "$data" | jq -r '.games[]? | "- **" + (.title // "Untitled") + "** (ID: " + (.id | tostring) + ") | Published: " + ((.published // false) | tostring) + " | Views: " + ((.views_count // 0) | tostring) + " | Downloads: " + ((.downloads_count // 0) | tostring) + " | Purchases: " + ((.purchases_count // 0) | tostring) + "\n  " + (.url // "No public URL")')"
                 report="$(printf '## Your itch.io games\n\nTotal: %s\n\n%s' "$count" "${list:-No games found yet.}")"
                 ;;
               collections)
