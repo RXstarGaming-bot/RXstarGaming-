@@ -10,11 +10,11 @@ permissions:
 
 jobs:
   itch-io-read:
-    if: startsWith(github.event.issue.body, '/itchio ')
+    if: github.event.issue.user.login == 'RXstarGaming-bot' && startsWith(github.event.issue.body, '/itchio ')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Run allowlisted read-only itch.io command
+      - name: Run allowlisted read-only itch.io commands
         env:
           ITCHIO_API_KEY: ${{ secrets.ITCHIO_API_KEY }}
           GH_TOKEN: ${{ github.token }}
@@ -24,34 +24,61 @@ jobs:
         run: |
           set -euo pipefail
           command="${COMMAND#/itchio }"
-          case "$command" in
-            profile)
-              profile="$(curl --fail --silent --show-error \
-                -H "Authorization: Bearer ${ITCHIO_API_KEY}" \
-                https://api.itch.io/profile)"
-              username="$(printf '%s' "$profile" | jq -r '.user.username // "Unknown"')"
-              report="## itch.io profile\n\nConnected account: **$username**\n\n_Read-only result from the official itch.io API._"
-              ;;
-            games)
-              games="$(curl --fail --silent --show-error \
-                -H "Authorization: Bearer ${ITCHIO_API_KEY}" \
-                https://api.itch.io/profile/games)"
-              report="$(printf '%s' "$games" | jq -r '
-                "## itch.io games",
-                "",
-                "Games found: **" + ((.games // []) | length | tostring) + "**",
-                "",
-                ((.games // [])[] |
-                  "- **" + (.title // "Untitled") + "**" +
-                  " — published: " + ((.published // false) | tostring) +
-                  ", views: " + ((.views_count // 0) | tostring) +
-                  ", downloads: " + ((.downloads_count // 0) | tostring) +
-                  ", purchases: " + ((.purchases_count // 0) | tostring)
-                )
-              ')"
-              ;;
-            *)
-              report="## Unsupported itch.io command\n\nAllowed read-only commands:\n- `/itchio profile`\n- `/itchio games`\n\nThis bridge does not accept arbitrary URLs or shell commands."
-              ;;
-          esac
+
+          if [ -z "${ITCHIO_API_KEY:-}" ]; then
+            report="## itch.io connection error\n\nThe repository secret `ITCHIO_API_KEY` is missing."
+          else
+            case "$command" in
+              profile)
+                data="$(curl --fail --silent --show-error -H "Authorization: Bearer ${ITCHIO_API_KEY}" https://api.itch.io/profile)"
+                report="$(printf '%s' "$data" | jq -r '"## itch.io profile\n\n- **Username:** " + (.user.username // "Unknown") + "\n- **Display name:** " + (.user.display_name // "Not set") + "\n- **Developer:** " + ((.user.developer // false) | tostring) + "\n- **Profile:** " + (.user.url // "Unavailable"))"
+                ;;
+              games)
+                data="$(curl --fail --silent --show-error -H "Authorization: Bearer ${ITCHIO_API_KEY}" https://api.itch.io/profile/games)"
+                report="$(printf '%s' "$data" | jq -r '
+                  "## Your itch.io games\n\n**Total:** " + ((.games // []) | length | tostring) + "\n\n" +
+                  (if ((.games // []) | length) == 0 then "No games found on this account yet." else
+                    ((.games // []) | map(
+                      "- **" + (.title // "Untitled") + "**" +
+                      " (ID: " + (.id | tostring) + ")" +
+                      "\n  - Published: " + ((.published // false) | tostring) +
+                      " | Views: " + ((.views_count // 0) | tostring) +
+                      " | Downloads: " + ((.downloads_count // 0) | tostring) +
+                      " | Purchases: " + ((.purchases_count // 0) | tostring) +
+                      "\n  - " + (.url // "No public URL")
+                    ) | join("\n\n"))
+                  end)'
+                ;;
+              collections)
+                data="$(curl --fail --silent --show-error -H "Authorization: Bearer ${ITCHIO_API_KEY}" https://api.itch.io/profile/collections)"
+                report="$(printf '%s' "$data" | jq -r '
+                  "## Your itch.io collections\n\n**Total:** " + ((.collections // []) | length | tostring) + "\n\n" +
+                  (if ((.collections // []) | length) == 0 then "No collections found." else
+                    ((.collections // []) | map(
+                      "- **" + (.title // "Untitled") + "** (ID: " + (.id | tostring) + ")" +
+                      " | Games: " + ((.games_count // 0) | tostring) +
+                      " | Private: " + ((.private // false) | tostring) +
+                      "\n  - " + (.url // "No URL")
+                    ) | join("\n"))
+                  end)'
+                ;;
+              collection-games\ *)
+                collection_id="${command#collection-games }"
+                if ! [[ "$collection_id" =~ ^[0-9]+$ ]]; then
+                  report="Usage: `/itchio collection-games COLLECTION_ID`"
+                else
+                  data="$(curl --fail --silent --show-error -H "Authorization: Bearer ${ITCHIO_API_KEY}" "https://api.itch.io/collections/${collection_id}/collection-games")"
+                  report="$(printf '%s' "$data" | jq -r '
+                    "## Games in collection " + "'"${collection_id}"'" + "\n\n" +
+                    (if ((.collection_games // []) | length) == 0 then "No games in this collection." else
+                      ((.collection_games // []) | map("- **" + (.game.title // ("Game ID " + (.game_id | tostring))) + "** (ID: " + (.game_id | tostring) + ")") | join("\n"))
+                    end)'
+                fi
+                ;;
+              *)
+                report="## itch.io bridge is ready\n\nAvailable read-only commands:\n- `/itchio profile`\n- `/itchio games`\n- `/itchio collections`\n- `/itchio collection-games COLLECTION_ID`\n\nCommands are accepted only from the repository owner. Publishing, file uploads, and game-page edits are not exposed by the official itch.io server API."
+                ;;
+            esac
+          fi
+
           gh issue comment "$ISSUE_NUMBER" --repo "$REPOSITORY" --body "$report"
