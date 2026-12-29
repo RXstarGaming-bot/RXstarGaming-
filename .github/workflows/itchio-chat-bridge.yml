@@ -33,15 +33,22 @@ jobs:
             case "$command" in
               profile)
                 data="$(curl --fail --silent --show-error -H "Authorization: Bearer ${ITCHIO_API_KEY}" https://api.itch.io/profile)"
-                report="$(printf '%s' "$data" | jq -r '"## itch.io profile\n\nUsername: " + (.user.username // "Unknown") + "\nDisplay name: " + (.user.display_name // "Not set") + "\nDeveloper: " + ((.user.developer // false) | tostring) + "\nProfile: " + (.user.url // "Unavailable")')"
+                username="$(printf '%s' "$data" | jq -r '.user.username // "Unknown"')"
+                display="$(printf '%s' "$data" | jq -r '.user.display_name // "Not set"')"
+                url="$(printf '%s' "$data" | jq -r '.user.url // "Unavailable"')"
+                report="$(printf '## itch.io profile\n\nUsername: %s\nDisplay name: %s\nProfile: %s' "$username" "$display" "$url")"
                 ;;
               games)
                 data="$(curl --fail --silent --show-error -H "Authorization: Bearer ${ITCHIO_API_KEY}" https://api.itch.io/profile/games)"
-                report="$(printf '%s' "$data" | jq -r '"## Your itch.io games\n\nTotal: " + ((.games // []) | length | tostring) + "\n\n" + ([.games[]? | "- **" + (.title // "Untitled") + "** (ID: " + (.id | tostring) + ")\n  Published: " + ((.published // false) | tostring) + " | Views: " + ((.views_count // 0) | tostring) + " | Downloads: " + ((.downloads_count // 0) | tostring) + " | Purchases: " + ((.purchases_count // 0) | tostring) + "\n  " + (.url // "No public URL")] | join("\n\n")))')"
+                count="$(printf '%s' "$data" | jq '.games | length')"
+                list="$(printf '%s' "$data" | jq -r '.games[]? | "- **" + (.title // "Untitled") + "** (ID: " + (.id | tostring) + ") | Published: " + ((.published // false) | tostring) + " | Views: " + ((.views_count // 0) | tostring) + " | Downloads: " + ((.downloads_count // 0) | tostring) + " | Purchases: " + ((.purchases_count // 0) | tostring) + "\n  " + (.url // "No public URL"))')"
+                report="$(printf '## Your itch.io games\n\nTotal: %s\n\n%s' "$count" "${list:-No games found yet.}")"
                 ;;
               collections)
                 data="$(curl --fail --silent --show-error -H "Authorization: Bearer ${ITCHIO_API_KEY}" https://api.itch.io/profile/collections)"
-                report="$(printf '%s' "$data" | jq -r '"## Your itch.io collections\n\nTotal: " + ((.collections // []) | length | tostring) + "\n\n" + ([.collections[]? | "- **" + (.title // "Untitled") + "** (ID: " + (.id | tostring) + ") | Games: " + ((.games_count // 0) | tostring) + " | Private: " + ((.private // false) | tostring) + "\n  " + (.url // "No URL")] | join("\n")))')"
+                count="$(printf '%s' "$data" | jq '.collections | length')"
+                list="$(printf '%s' "$data" | jq -r '.collections[]? | "- **" + (.title // "Untitled") + "** (ID: " + (.id | tostring) + ") | Games: " + ((.games_count // 0) | tostring) + " | Private: " + ((.private // false) | tostring) + "\n  " + (.url // "No URL")')"
+                report="$(printf '## Your itch.io collections\n\nTotal: %s\n\n%s' "$count" "${list:-No collections found.}")"
                 ;;
               collection-games\ *)
                 collection_id="${command#collection-games }"
@@ -49,7 +56,8 @@ jobs:
                   report="Usage: /itchio collection-games COLLECTION_ID"
                 else
                   data="$(curl --fail --silent --show-error -H "Authorization: Bearer ${ITCHIO_API_KEY}" "https://api.itch.io/collections/${collection_id}/collection-games")"
-                  report="$(printf '%s' "$data" | jq -r '"## Games in collection\n\n" + ([.collection_games[]? | "- **" + (.game.title // ("Game ID " + (.game_id | tostring))) + "** (ID: " + (.game_id | tostring) + ")"] | join("\n"))')"
+                  list="$(printf '%s' "$data" | jq -r '.collection_games[]? | "- **" + (.game.title // ("Game ID " + (.game_id | tostring))) + "** (ID: " + (.game_id | tostring) + ")')"
+                  report="$(printf '## Games in collection %s\n\n%s' "$collection_id" "${list:-No games in this collection.}")"
                 fi
                 ;;
               *)
