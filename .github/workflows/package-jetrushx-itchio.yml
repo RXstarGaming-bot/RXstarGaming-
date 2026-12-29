@@ -1,0 +1,41 @@
+name: Package JetRushX for itch.io
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/package-jetrushx-itchio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify browser game files
+        run: |
+          test -f index.html
+          test -f styles.css
+          test -f src/game.js
+          grep -q 'src/game.js' index.html
+          grep -q 'styles.css' index.html
+
+      - name: Create itch.io HTML5 ZIP
+        run: |
+          mkdir -p release
+          zip -r release/JetRushX-HTML5.zip index.html styles.css src/game.js THIRD_PARTY_NOTICES.md
+          unzip -l release/JetRushX-HTML5.zip
+
+      - name: Publish downloadable ZIP release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: jetrushx-itchio-2026-12-29
+          name: JetRushX HTML5 build for itch.io
+          draft: false
+          prerelease: true
+          files: release/JetRushX-HTML5.zip
