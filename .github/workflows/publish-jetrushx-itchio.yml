@@ -61,22 +61,40 @@ jobs:
 
       - name: Verify itch.io account and publish JetRushX
         env:
-          BUTLER_API_KEY: ${{ secrets.ITCHIO_API_KEY }}
+          ITCHIO_API_KEY: ${{ secrets.ITCHIO_API_KEY }}
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY || secrets.ITCHIO_API_KEY }}
         run: |
           set -euo pipefail
-          if [ -z "${BUTLER_API_KEY:-}" ]; then
-            echo "::error::Repository secret ITCHIO_API_KEY is missing."
+          if [ -z "${ITCHIO_API_KEY:-}" ] || [ -z "${BUTLER_API_KEY:-}" ]; then
+            echo "::error::Missing itch.io API credentials in repository Actions secrets."
             exit 1
           fi
 
           profile="$(curl --fail --silent --show-error \
-            -H "Authorization: Bearer ${BUTLER_API_KEY}" \
+            -H "Authorization: Bearer ${ITCHIO_API_KEY}" \
             https://api.itch.io/profile)"
-          username="$(printf '%s' "$profile" | jq -r '.user.username // empty')"
-          if [ "$username" != "rxstargaming" ]; then
-            echo "::error::Connected itch.io account username did not match rxstargaming. No upload was attempted."
+          account_url="$(printf '%s' "$profile" | jq -r '.user.url // empty')"
+          account_host="$(printf '%s' "$account_url" | sed -E 's#^https?://([^/]+).*#\1#' | tr '[:upper:]' '[:lower:]')"
+          if [ "$account_host" != "rxstargaming.itch.io" ]; then
+            echo "::error::The connected itch.io profile does not match rxstargaming. No upload was attempted."
             exit 1
           fi
 
-          butler push release rxstargaming/jetrushx:html5
-          echo "JetRushX HTML5 upload completed to rxstargaming/jetrushx."
+          games="$(curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${ITCHIO_API_KEY}" \
+            https://api.itch.io/profile/games)"
+          game_url="$(printf '%s' "$games" | jq -r '
+            [.games[]? | select((.title // "" | ascii_downcase) == "jetrushx") | .url][0] // empty
+          ')"
+          if [ -z "$game_url" ]; then
+            echo "::error::No existing JetRushX project page was found on this itch.io account. Create the JetRushX project page first; no other game will be overwritten."
+            exit 1
+          fi
+          game_slug="$(printf '%s' "$game_url" | sed -E 's#^https?://[^/]+/([^/?#]+).*#\1#')"
+          if [ -z "$game_slug" ]; then
+            echo "::error::Could not safely identify the JetRushX project slug."
+            exit 1
+          fi
+
+          BUTLER_API_KEY="${BUTLER_API_KEY}" butler push release "rxstargaming/${game_slug}:html5"
+          echo "JetRushX HTML5 upload completed: $game_url"
