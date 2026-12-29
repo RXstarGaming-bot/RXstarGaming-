@@ -1,0 +1,51 @@
+name: itch.io account connection check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-itchio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify itch.io API connection
+        env:
+          ITCHIO_API_KEY: ${{ secrets.ITCHIO_API_KEY }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${ITCHIO_API_KEY:-}" ]; then
+            echo "::error::Missing repository secret ITCHIO_API_KEY."
+            exit 1
+          fi
+
+          profile="$(curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${ITCHIO_API_KEY}" \
+            https://api.itch.io/profile)"
+
+          games="$(curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${ITCHIO_API_KEY}" \
+            https://api.itch.io/profile/games)"
+
+          username="$(printf '%s' "$profile" | jq -r '.user.username // empty')"
+          if [ -z "$username" ]; then
+            echo "::error::The API responded, but no itch.io username was returned."
+            exit 1
+          fi
+
+          echo "Connected itch.io account: $username"
+          printf '%s' "$games" | jq -r '
+            "Games found: " + ((.games // []) | length | tostring),
+            ((.games // [])[] |
+              "- " + (.title // "Untitled") +
+              " | published: " + ((.published // false) | tostring) +
+              " | views: " + ((.views_count // 0) | tostring) +
+              " | downloads: " + ((.downloads_count // 0) | tostring) +
+              " | purchases: " + ((.purchases_count // 0) | tostring)
+            )
+          '
+
+          echo "Connection check completed. No API key or raw credential response was printed."
