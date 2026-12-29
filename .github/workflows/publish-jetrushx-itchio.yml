@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
     paths:
+      - 'index.html'
+      - 'styles.css'
+      - 'src/**'
+      - 'THIRD_PARTY_NOTICES.md'
       - '.github/workflows/publish-jetrushx-itchio.yml'
   workflow_dispatch:
 
