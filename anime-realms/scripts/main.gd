@@ -28,6 +28,9 @@ var coin_label
 var info_label
 
 func _ready():
+ var save = ConfigFile.new()
+ if save.load("user://anime_realms.cfg") == OK:
+  stage_index = clampi(int(save.get_value("progress", "stage", 0)), 0, STAGES.size()-1)
  world_width = STAGES[stage_index][2]
  _build_world()
  _build_player()
@@ -208,6 +211,9 @@ func _interact():
    elif kind == "portal":
     if stage_index < STAGES.size()-1:
      stage_index += 1
+     var save = ConfigFile.new()
+     save.set_value("progress", "stage", stage_index)
+     save.save("user://anime_realms.cfg")
      get_tree().reload_current_scene()
     else: info_label.text = "All 13 realms cleared!"
    item.queue_free()
